@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Env files
+.env
+*.log
+
+# Raw dataset (download separately from Kaggle, see README)
+notebooks/data/house_prices.csv
+
+# OS
+.DS_Store
