@@ -8,7 +8,7 @@ An estimator workbench with an interactive property form, validated REST inferen
 
 | Configure a scenario | Review the actual model output |
 |---|---|
-| ![Ghar property scenario form with live model card](portfolio-edition/docs/screenshot-form.jpg) | ![Ghar result page with educational limitations](portfolio-edition/docs/screenshot-result.jpg) |
+| ![Ghar property scenario form with live model card](portfolio-edition/docs/ghar-home.jpg) | ![Ghar result page with educational limitations](portfolio-edition/docs/ghar-result.jpg) |
 
 Both screenshots show the improved local app running against its real API with a trained synthetic demonstration model. They are not generated mockups.
 
@@ -44,7 +44,7 @@ cd backend
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Train the demo model **before** starting the backend. The generated model and CSV are deliberately excluded from the Portfolio Edition's Git tracking; do not load model files of unknown provenance.
+Train the demo model **before** starting the backend. The generated model and CSV are deliberately excluded from the Portfolio Edition's Git tracking; do not load model files of unknown provenance. Version 2.1 requires a freshly trained bundle: the model SHA-256 identifier, scikit-learn version and fitted input catalog are checked together at startup.
 
 Open terminal 2 at the repository root:
 
@@ -90,7 +90,7 @@ cd ..
 python frontend/tests/live_http.py
 ```
 
-**Verified:** 13 backend tests passed; TypeScript and Vite production build passed; an actual built-frontend proxy and FastAPI HTTP integration test passed. The automated Chromium smoke test passed on desktop and mobile in the later QA run, including real synthetic API inference and error handling. [See authentic desktop and mobile screenshots](portfolio-edition/docs/verification.md). No public live app is claimed.
+**Verified (version 2.1):** 26 backend tests passed (13 added), TypeScript and Vite production build passed, and actual built-frontend HTTP and Chromium checks passed. The current form follows the fitted feature catalog and numeric support across all predictors; unsupported values, stale model bundles, malformed metadata and model changes during an open form are detected. Results display the measured synthetic holdout MAE beside the estimate; draft values are retained for editing. No new real-market claim or improvement in model accuracy is asserted. [See authentic desktop and mobile screenshots](portfolio-edition/docs/verification.md). No public live app is claimed.
 
 ## Repository layout
 

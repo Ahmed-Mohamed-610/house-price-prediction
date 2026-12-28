@@ -4,7 +4,8 @@ import argparse
 import json
 import re
 from pathlib import Path
-import math
+import hashlib
+import sklearn
 
 import joblib
 import numpy as np
@@ -102,13 +103,28 @@ def run(csv:Path, source:str):
     pred=m.predict(test[FEATURES]); report=metrics(test.price,pred)
     test_baseline=metrics(test.price,np.full(len(test),develop.price.median()))
     modeldir=ROOT/'backend/models'; modeldir.mkdir(exist_ok=True)
-    joblib.dump(m,modeldir/'house_price.pkl')
+    model_file=modeldir/'house_price.pkl'
+    joblib.dump(m,model_file)
+    # Derive scenario support from the final development split and fitted encoder,
+    # not the holdout or a stale frontend list from an earlier training run.
+    ranges={name:[float(develop[name].min()),float(develop[name].max())] for name in NUM}
+    encoder=m.named_steps['prep'].named_transformers_['cat'].named_steps['encoder']
+    learned={name:sorted(map(str,choices)) for name,choices in zip(CAT,encoder.categories_)}
+    categories={api:learned[feature] for api,feature in {
+      'furnishing':'Furnishing','transaction':'Transaction','ownership':'Ownership',
+      'facing':'facing','overlooking':'overlooking','status':'Status'}.items()}
     metadata={'data_source':source,'model_name':winner,'raw_rows':len(raw),'usable_rows':len(d),'train_rows':len(train),'validation_rows':len(val),'test_rows':len(test),'validation_scores':scores,'test_metrics':report,'test_median_baseline':test_baseline,
-      'area_range_sqft':[float(develop.carpet_area_sqft.min()),float(develop.carpet_area_sqft.max())],
+      'schema_version':1,'numeric_ranges':ranges,'area_range_sqft':ranges['carpet_area_sqft'],
+      'locations':learned['location_grouped'],'categories':categories,
+      'source_sha256':hashlib.sha256(csv.read_bytes()).hexdigest(),
+      'model_sha256':hashlib.sha256(model_file.read_bytes()).hexdigest(),
+      'sklearn_version':sklearn.__version__,
       'selection_metric':'validation MAE; final held-out test after selection','evaluation_limit':'Synthetic demonstration only; real-market validity not established' if source=='synthetic' else 'Random holdout, not a geographic or temporal generalization test'}
-    (modeldir/'metadata.json').write_text(json.dumps(metadata,indent=2))
-    for destination in [modeldir/'locations.json',ROOT/'frontend/src/locations.json']:
-        destination.write_text(json.dumps(sorted(locs)+['other'],indent=2))
+    # Write the descriptor last, so an interrupted/mixed bundle fails integrity checks.
+    (modeldir/'locations.json').write_text(json.dumps(metadata['locations'],indent=2),encoding='utf-8')
+    descriptor=modeldir/'metadata.json.tmp'
+    descriptor.write_text(json.dumps(metadata,indent=2,allow_nan=False),encoding='utf-8')
+    descriptor.replace(modeldir/'metadata.json')
     # Real evaluation visualization. Symlog keeps extreme and possible negative values visible.
     fig,(ax,bar)=plt.subplots(1,2,figsize=(12.8,6.5),gridspec_kw={'width_ratios':[1.55,1]},layout='constrained',facecolor='#f3f6f7')
     for a in (ax,bar): a.set_facecolor('#ffffff'); a.spines[['top','right']].set_visible(False)

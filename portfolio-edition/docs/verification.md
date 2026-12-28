@@ -9,6 +9,13 @@ Checks executed on a fresh source-only copy of this edition:
 - Fresh QA (28 Dec 2026): the standalone Chromium smoke test passed desktop metadata, invalid-input feedback, example form, real HTTP prediction, result warning, back navigation, mobile fit, and no page errors. Independent 390×844 mobile testing also passed real inference, warning and no horizontal overflow.
 - The synthetic generator path is anchored to its own directory; invocation from the portfolio edition root generated all 6,020 rows and the full training command and 13 backend tests passed again.
 
+## Version 2.1 regression pass (28 Dec 2026)
+
+- Trained the deterministic synthetic generator again (6,020 rows), with the same final partition and metrics: 5,054 usable, 1,011 held out; MAE ₹4,367,907.44, median baseline MAE ₹5,409,735.10, R² 0.1329987820. No holdout-driven retuning or model-accuracy claim.
+- **26/26 backend tests passed**: original 13 + model-bundle integrity, fitted categories, all numeric development ranges, result metadata consistency, and clear 503 responses when the model is unavailable.
+- Actual TypeScript/Vite production build, FastAPI HTTP integration and real Chromium desktop/mobile browser test passed. Added trained-option filtering, out-of-support numeric validation, draft retention, reference MAE visible on the result screen, safe handling of malformed metadata and rejection of a response from a changed model.
+- The current synthetic-data form and result screenshots below come from the built frontend and actual local API; historical images remain separate as repository evidence.
+
 ## Authentic desktop and mobile evidence
 
 The following images are actual local app captures against the generated demonstration model, not mockups or real-market claims.
