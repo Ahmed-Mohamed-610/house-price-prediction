@@ -1,5 +1,7 @@
 # Ghar — House Price Estimation
 
+[![Automated verification](https://github.com/Ahmed-Mohamed-610/house-price-prediction/actions/workflows/portfolio-ci.yml/badge.svg?branch=main)](https://github.com/Ahmed-Mohamed-610/house-price-prediction/actions/workflows/portfolio-ci.yml)
+
 **An end-to-end, reproducible educational ML project** · Python · scikit-learn · FastAPI · React / TypeScript
 
 An estimator workbench with an interactive property form, validated REST inference, transparent model evaluation and an accessible results page. The current **[Portfolio Edition](portfolio-edition/)** builds on Ahmed Khater's original implementation and is the recommended starting point.
