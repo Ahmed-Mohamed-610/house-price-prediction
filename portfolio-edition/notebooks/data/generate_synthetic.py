@@ -4,10 +4,11 @@ Generates a SYNTHETIC stand-in for the Kaggle 'House Price' dataset
 column names and messy formatting (text prices, text areas, "X out of Y"
 floors, high-cardinality locations, missing values).
 
-Replace notebooks/data/house_prices.csv with the REAL Kaggle file before
-final submission -- the notebook code works on both because the columns
-and formats match.
+The generated data are only for the educational demonstration and are not
+market listings. Do not overwrite or confuse separately licensed real data.
 """
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -118,5 +119,6 @@ df = pd.concat([df, df.sample(20, random_state=1)], ignore_index=True)
 blank_price_idx = df.sample(30, random_state=2).index
 df.loc[blank_price_idx, "Amount(in rupees)"] = None
 
-df.to_csv("house_prices.csv", index=False)
-print("Wrote", len(df), "rows to house_prices.csv")
+output = Path(__file__).resolve().with_name("house_prices.csv")
+df.to_csv(output, index=False)
+print("Wrote", len(df), "rows to", output)

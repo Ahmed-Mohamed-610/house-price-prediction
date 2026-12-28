@@ -6,6 +6,19 @@ Checks executed on a fresh source-only copy of this edition:
 - `python -m unittest discover -s tests -v` (from `backend/`): **13 tests passed**.
 - `npm ci` and `npm run build` (from `frontend/`): TypeScript/Vite build passed, 40 modules transformed.
 - `python frontend/tests/live_http.py` (repository root): actual built frontend Vite preview and local FastAPI server; health & metadata proxy checks, sample POST prediction (₹8,296,011.83 on generated data) and invalid fractional count rejection (422) passed.
-- The standalone automated Chromium test was blocked by an unavailable binary. Separate desktop managed-browser screenshots capture the actual connected form and successful prediction: `screenshot-form.jpg`, `screenshot-result.jpg`. No automated browser suite or mobile-layout check is claimed. `frontend/tests/browser_smoke.py` remains available for local browser QA.
+- Fresh QA (28 Dec 2026): the standalone Chromium smoke test passed desktop metadata, invalid-input feedback, example form, real HTTP prediction, result warning, back navigation, mobile fit, and no page errors. Independent 390×844 mobile testing also passed real inference, warning and no horizontal overflow.
+- The synthetic generator path is anchored to its own directory; invocation from the portfolio edition root generated all 6,020 rows and the full training command and 13 backend tests passed again.
+
+## Authentic desktop and mobile evidence
+
+The following images are actual local app captures against the generated demonstration model, not mockups or real-market claims.
+
+| Desktop form | Desktop result |
+|---|---|
+| ![Form](ghar-home.jpg) | ![Result](ghar-result.jpg) |
+
+| Mobile form | Mobile result |
+|---|---|
+| ![Mobile form](ghar-mobile.jpg) | ![Mobile result](ghar-mobile-result.jpg) |
 
 Generated model, CSV, dependency installation and compiled outputs were intentionally removed after testing. Run the documented training and build steps to reproduce them. No real-market validation claimed.

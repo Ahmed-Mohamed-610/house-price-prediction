@@ -90,7 +90,7 @@ cd ..
 python frontend/tests/live_http.py
 ```
 
-**Verified:** 13 backend tests passed; TypeScript and Vite production build passed; an actual built-frontend proxy and FastAPI HTTP integration test passed. Separate local browser screenshots capture the estimator and successful inference flow; the included automated Chromium smoke test was not executed successfully in the original test environment. No public live app is claimed.
+**Verified:** 13 backend tests passed; TypeScript and Vite production build passed; an actual built-frontend proxy and FastAPI HTTP integration test passed. The automated Chromium smoke test passed on desktop and mobile in the later QA run, including real synthetic API inference and error handling. [See authentic desktop and mobile screenshots](portfolio-edition/docs/verification.md). No public live app is claimed.
 
 ## Repository layout
 
