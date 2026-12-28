@@ -1,0 +1,45 @@
+name: Portfolio edition CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: portfolio-edition
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: portfolio-edition/backend/requirements.txt
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: portfolio-edition/frontend/package-lock.json
+      - name: Install Python requirements
+        run: python -m pip install -r backend/requirements.txt
+      - name: Generate and train only synthetic examples
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python notebooks/data/generate_synthetic.py
+          python notebooks/train_portfolio.py --csv notebooks/data/house_prices.csv --source synthetic
+      - name: Backend tests
+        run: cd backend && python -m unittest discover -s tests -v
+      - name: Frontend production build
+        run: cd frontend && npm ci && npm run build
+      - name: Install browser test dependency
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Real HTTP and desktop/mobile browser smoke tests
+        run: python frontend/tests/live_http.py --browser

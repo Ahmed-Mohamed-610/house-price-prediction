@@ -10,9 +10,9 @@ A reproducible regression experiment and property-scenario workbench, using the 
 
 ## Running application screenshots
 
-![Estimator form](docs/screenshot-form.jpg)
+![Estimator form](docs/ghar-home.jpg)
 
-![Successful result with limitations](docs/screenshot-result.jpg)
+![Successful result with limitations](docs/ghar-result.jpg)
 
 ## Architecture
 
@@ -45,7 +45,7 @@ cd ../..
 python notebooks/train_portfolio.py --csv notebooks/data/house_prices.csv --source synthetic
 ```
 
-This produces `backend/models/house_price.pkl`, `backend/models/metadata.json`, a location list, and a fresh evaluation chart. The model pickle and CSV are intentionally excluded from Git; train the model yourself instead of loading an untrusted pickle. Use only the synthetic generator for the bundled exercise.
+This produces `backend/models/house_price.pkl`, `backend/models/metadata.json`, a location list, and a fresh evaluation chart. Retrain after upgrading to version 2.1; old metadata is intentionally rejected. The model fingerprint binds the descriptor to the locally trained binary and the source CSV has its own identifier. The model pickle and CSV are intentionally excluded from Git; train the model yourself instead of loading an untrusted pickle. Use only the synthetic generator for the bundled exercise.
 
 ### 2. Backend (keep the first terminal open)
 
@@ -71,7 +71,7 @@ Open `http://127.0.0.1:5173`, click **Load example**, then **Estimate price**. T
 - Parse inconsistent price and area formats; remove unusable rows and exact duplicates. Use carpet area only (not interchangeable with super area).
 - Partition 60% training, 20% validation and 20% held-out test. Learn frequent location grouping on training only; fit imputation, scaling and one-hot encoding within each model pipeline.
 - Compare median baseline, linear regression and random forest on **validation MAE**. Refit the selected model on train + validation, then measure it on the untouched final test split. Do not strip difficult target outliers from the test set.
-- API restricts input categories, bounds numerical inputs, handles unknown locations, rejects out-of-training-range area and nonfinite/nonpositive predictions. UI distinguishes model connectivity, errors and limitations.
+- The API validates every numeric feature against final development-data ranges, rejects unsupported fitted categories, and maps unknown locations to an actually learned “other” category only when available. The metadata response exposes the fitted option catalog, data partitions and artifact identifiers. Startup checks catch mixed model/metadata files and scikit-learn-version mismatches before loading the locally trained artifact; hashes detect accidental mismatches, not malicious pickle authorship. The frontend does not offer unsupported choices or submit before metadata loads. Every result repeats the model identity and held-out MAE, clearly distinguished from an individual prediction interval.
 
 ### Recorded reproducible synthetic run
 
@@ -101,12 +101,12 @@ cd ..
 python frontend/tests/live_http.py
 ```
 
-Verified for this edition: 13 backend tests, TypeScript and Vite production build, and an actual built-frontend proxy round trip to FastAPI (health, metadata, successful prediction and invalid-input rejection). A later local Chromium QA run passed: desktop metadata, invalid input, example estimate, synthetic result warning and back navigation; mobile at 390×844 passed fit and real API inference without page errors. [View verification and actual screenshots](docs/verification.md). The included `frontend/tests/browser_smoke.py` can be run from root after installing `playwright` and a local Chromium and starting both development servers. Set `CHROMIUM_PATH` to a local executable if needed.
+Verified in version 2.1: 26 backend tests, TypeScript and Vite production build, actual built-frontend proxy health/metadata/prediction/rejection, and real desktop/mobile Chromium interactions. Tests additionally cover malformed metadata and model identity changes; the result shows the held-out average error, and editing retains scenario inputs. The original evaluation metrics reproduced without change. [View verification and actual screenshots](docs/verification.md). The integration runner starts both servers and optionally runs the included Chromium browser smoke test. Install Playwright and its browser first; set `CHROMIUM_PATH` to a local executable if needed. Optional `GHAR_API_PORT` / `GHAR_FRONTEND_PORT` avoid conflicting local integration ports.
 
 ```sh
 python -m pip install playwright
 python -m playwright install chromium
-python frontend/tests/browser_smoke.py
+python frontend/tests/live_http.py --browser
 ```
 
 ## Attribution

@@ -30,6 +30,9 @@ class PredictionResponse(BaseModel):
     data_source: str
     area_range_sqft: list[float]
     warnings: list[str]
+    test_mae_inr: float
+    test_rows: int
+    model_sha256: str
 
 class HealthResponse(BaseModel):
     status: str

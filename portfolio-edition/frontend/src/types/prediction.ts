@@ -25,10 +25,18 @@ export interface PredictionResponse {
   data_source: string;
   area_range_sqft: number[];
   warnings: string[];
+  test_mae_inr: number;
+  test_rows: number;
+  model_sha256: string;
 }
+
+export type NumericField = 'carpet_area_sqft'|'floor_num'|'bathroom'|'balcony'|'car_parking';
+export type CategoryField = 'furnishing'|'transaction'|'ownership'|'status'|'facing'|'overlooking';
+export type FormState = Record<NumericField | CategoryField | 'location', string>;
 
 export interface ModelMetadata {
  data_source: string; model_name: string; usable_rows: number; test_rows: number;
- area_range_sqft: number[]; test_metrics: {mae_inr:number;rmse_inr:number;r2:number};
+ schema_version: 1; model_sha256: string; locations: string[]; numeric_ranges: Record<NumericField,[number,number]>; categories: Record<CategoryField,string[]>;
+ area_range_sqft: [number,number]; test_metrics: {mae_inr:number;rmse_inr:number;r2:number};
  test_median_baseline:{mae_inr:number}; evaluation_limit:string;
 }

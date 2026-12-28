@@ -22,7 +22,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="House Price Prediction API",
-    version="2.0.0",
+    version="2.1.0",
     lifespan=lifespan,
 )
 
