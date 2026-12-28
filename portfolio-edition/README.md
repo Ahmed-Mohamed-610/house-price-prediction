@@ -101,7 +101,7 @@ cd ..
 python frontend/tests/live_http.py
 ```
 
-Verified for this edition: 13 backend tests, TypeScript and Vite production build, and an actual built-frontend proxy round trip to FastAPI (health, metadata, successful prediction and invalid-input rejection). The standalone automated Chromium smoke test was blocked by a missing binary in the original environment. A separate desktop managed-browser preview captured the actual estimator form and successful result; no automated browser suite or mobile-layout verification is claimed. The included `frontend/tests/browser_smoke.py` can be run from root after installing `playwright` and a local Chromium and starting both development servers. Set `CHROMIUM_PATH` to a local executable if needed.
+Verified for this edition: 13 backend tests, TypeScript and Vite production build, and an actual built-frontend proxy round trip to FastAPI (health, metadata, successful prediction and invalid-input rejection). A later local Chromium QA run passed: desktop metadata, invalid input, example estimate, synthetic result warning and back navigation; mobile at 390×844 passed fit and real API inference without page errors. [View verification and actual screenshots](docs/verification.md). The included `frontend/tests/browser_smoke.py` can be run from root after installing `playwright` and a local Chromium and starting both development servers. Set `CHROMIUM_PATH` to a local executable if needed.
 
 ```sh
 python -m pip install playwright
