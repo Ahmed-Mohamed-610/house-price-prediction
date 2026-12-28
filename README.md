@@ -96,7 +96,7 @@ python frontend/tests/live_http.py
 
 | Path | Purpose |
 |---|---|
-| [`portfolio-edition/`](portfolio-edition/) | Current, tested AI-assisted edition — reproducible source and documentation |
+| [`portfolio-edition/`](portfolio-edition/) | Current, tested portfolio edition — reproducible source and documentation |
 | [`backend/`](backend/), [`frontend/`](frontend/) | Historical original implementation, retained unchanged for reference |
 | [`notebooks/`](notebooks/) and [`dev/`](dev/) | Historical notebook outputs and development helpers |
 | [`docs/`](docs/) | Original plots and screenshots; now archival evidence, not current validation |
@@ -105,4 +105,4 @@ The historical executed notebook reports **6,020 input rows**, not 187,000 real 
 
 ## Attribution
 
-Original coursework by Ahmed Khater, retained in this repository. The current version is an **AI-assisted portfolio edition** of the existing project, not a new unrelated project. The related earlier uploaded source is [hamedxx420-rgb/-](https://github.com/hamedxx420-rgb/-/tree/main/house-price-project), commit [`3ac5db2`](https://github.com/hamedxx420-rgb/-/commit/3ac5db2a7fbb72fd477f886c7295ff7cfd06715e).
+Original coursework by Ahmed Khater, retained in this repository. The current version is an **revised portfolio edition** of the existing project, not a new unrelated project. The related earlier uploaded source is [hamedxx420-rgb/-](https://github.com/hamedxx420-rgb/-/tree/main/house-price-project), commit [`3ac5db2`](https://github.com/hamedxx420-rgb/-/commit/3ac5db2a7fbb72fd477f886c7295ff7cfd06715e).
