@@ -1,0 +1,20 @@
+# Generated data and trained model artifacts
+notebooks/data/*.csv
+backend/models/
+# Dependencies and compiled outputs
+node_modules/
+dist/
+*.tsbuildinfo
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# Local secrets/config
+.env
+.env.*
+!.env.example
+# Local screenshots and logs
+*.log
+docs/ghar-*.png
+.DS_Store

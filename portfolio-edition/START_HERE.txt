@@ -1,0 +1,2 @@
+Ghar — House Price Estimation | GitHub portfolio edition
+Read README.md: generate the synthetic data and train the demo model FIRST, then start backend and frontend in separate terminals. Open http://127.0.0.1:5173 and click Load example. No keys or accounts needed. Educational synthetic prediction only; not a real property valuation.
